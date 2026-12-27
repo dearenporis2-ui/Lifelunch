@@ -43,7 +43,7 @@ const CORE = [
 ];
 
 const BASE = new URL('./', self.location.href).href;
-const CACHE = 'lifelaunch-core-v4-' + BASE;
+const CACHE = 'lifelaunch-core-v5-' + BASE;
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
 });

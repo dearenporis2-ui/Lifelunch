@@ -1420,3 +1420,41 @@ html[data-theme="dark"] .path-video-paper-action{color:#7CDEB3}
   .mobile-menu-item>svg:last-child{display:none}
   main{padding-inline:12px}
 }
+
+/* Dark theme surfaces and text for the library and phone navigation. */
+html[data-theme="dark"] .track{
+  background:linear-gradient(145deg,#1b2d32,#17272d);
+  border-color:#344b50;
+  box-shadow:0 8px 24px rgba(0,0,0,.2)
+}
+html[data-theme="dark"] .track-title h2,
+html[data-theme="dark"] .lesson-row-copy strong{color:#e5f2ec}
+html[data-theme="dark"] .track-title p,
+html[data-theme="dark"] .lesson-row-copy small{color:#b2c7bd}
+html[data-theme="dark"] .track-icon,
+html[data-theme="dark"] .lesson-row-icon{background:#25443b;color:#85e1bb}
+html[data-theme="dark"] .track-head>.chip,
+html[data-theme="dark"] .lesson-row-meta>span:last-child{background:#263c40;color:#c9e2d5}
+html[data-theme="dark"] .track>.bar{background:#30464a}
+html[data-theme="dark"] .lrow{background:#1c3036!important;border-color:#385057!important}
+html[data-theme="dark"] .lrow:not(:disabled):hover{
+  background:#243c3c!important;border-color:#57977f!important
+}
+html[data-theme="dark"] .lrow:disabled{background:#19292e!important;border-color:#304349!important;opacity:1}
+html[data-theme="dark"] .lrow:disabled .lesson-row-copy strong{color:#a6bab1}
+html[data-theme="dark"] .lrow:disabled .lesson-row-copy small{color:#91a69d}
+html[data-theme="dark"] .lrow:disabled .lesson-row-icon,
+html[data-theme="dark"] .lrow:disabled .lesson-row-meta>span:last-child{background:#26363b;color:#a6b9b0}
+html[data-theme="dark"] .mobile-menu-heading h2,
+html[data-theme="dark"] .mobile-menu-copy strong{color:#e5f2ec}
+html[data-theme="dark"] .mobile-menu-copy small{color:#aec3b9}
+html[data-theme="dark"] .mobile-menu-item.is-current{
+  background:#26443d;border-color:#518b75;box-shadow:0 0 0 2px rgba(101,203,160,.1)
+}
+html[data-theme="dark"] .mobile-menu-icon{
+  background:#30494a;color:#9fe5c8
+}
+html[data-theme="dark"] .mobile-menu-item>svg:last-child{color:#a3c2b5}
+html[data-theme="dark"] .menu-level{background:#403824;color:#f5d78e;border-color:#635438}
+html[data-theme="dark"] .quick-link:hover{background:#29423e}
+html[data-theme="dark"] .brand{color:#69dcb4}

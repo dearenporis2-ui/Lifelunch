@@ -3,6 +3,7 @@ const CORE = [
   "./index.html",
   "./manifest.webmanifest",
   "./assets/logo/LogoIcon.webp",
+  "./assets/brand/axis-digital-engineering.webp",
   "./assets/logo/favicon.webp",
   "./assets/logo/app-white-192.png",
   "./assets/logo/app-white-512.png",
@@ -43,7 +44,7 @@ const CORE = [
 ];
 
 const BASE = new URL('./', self.location.href).href;
-const CACHE = 'lifelaunch-core-v6-' + BASE;
+const CACHE = 'lifelaunch-core-v9-' + BASE;
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
 });

@@ -1502,3 +1502,17 @@ html[data-theme="dark"] .brand{color:#69dcb4}
 @media(prefers-reduced-motion:reduce){
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
+
+.platform-credit{max-width:1040px;margin:0 auto;padding:14px clamp(16px,4vw,40px) 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.78rem}
+.credit-powered{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.axis-credit-mark{display:inline-flex;align-items:center;justify-content:center;padding:6px 9px;border-radius:8px;background:#25313a}
+.axis-credit-mark img{display:block;width:100px;height:auto}
+body.public .platform-credit,body.in-session .platform-credit,body.lesson-active .platform-credit{display:none}
+@media(max-width:600px){.platform-credit{flex-wrap:wrap;justify-content:center;text-align:center;padding-bottom:calc(20px + env(safe-area-inset-bottom))}.credit-foundation{width:100%}}
+
+.boot-axis-credit{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;padding:5px 9px;border:1px solid rgba(205,225,233,.16);border-radius:10px;color:#aabfc7;text-decoration:none;font-size:.68rem;line-height:1.2;transition:background .2s,color .2s}
+.boot-axis-credit img{display:block;width:88px;height:auto}
+.boot-axis-credit:hover,.boot-axis-credit:focus-visible{background:rgba(255,255,255,.08);color:#fff}
+@media(max-height:650px){.boot-axis-credit{margin-top:9px}.boot-note{margin-top:12px}}
+
+.credit-powered{text-decoration:none;border-radius:9px;transition:opacity .18s}.credit-powered:hover{opacity:.82}.credit-powered:focus-visible{outline:2px solid var(--xp);outline-offset:3px}

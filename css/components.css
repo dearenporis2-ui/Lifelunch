@@ -1458,3 +1458,47 @@ html[data-theme="dark"] .mobile-menu-item>svg:last-child{color:#a3c2b5}
 html[data-theme="dark"] .menu-level{background:#403824;color:#f5d78e;border-color:#635438}
 html[data-theme="dark"] .quick-link:hover{background:#29423e}
 html[data-theme="dark"] .brand{color:#69dcb4}
+
+
+/* Responsive cards keep artwork and actions within their own columns. */
+.subject-video-grid{min-width:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.subject-video-card{min-width:0;grid-template-columns:minmax(0,1fr);align-content:start;align-items:start;overflow:hidden;gap:8px}
+.subject-video-art{width:100%;min-width:0;grid-column:1;aspect-ratio:16/6}
+.subject-video-title{min-width:0;overflow-wrap:anywhere}
+.subject-video-action{justify-self:start}
+@media(max-width:620px){
+  .subject-video-grid{grid-template-columns:minmax(0,1fr);gap:10px;padding:0 10px 10px}
+  .subject-video-card{grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;padding:10px}
+  .subject-video-art{grid-column:1/-1;aspect-ratio:16/5;min-height:64px}
+  .subject-video-title{font-size:.92rem;align-self:center}
+  .subject-video-action{align-self:center;justify-self:end}
+  .track,.lessons,.page-shell,.subject-video-guides{min-width:0}
+  .track{padding:clamp(12px,3.5vw,20px)}
+  .track-title{align-items:flex-start}
+  .lrow{gap:10px;padding:12px;min-width:0}
+  .lesson-row-meta{flex:none}
+}
+@media(max-width:380px){
+  .lrow{display:grid;grid-template-columns:34px minmax(0,1fr)}
+  .lesson-row-meta{grid-column:2;justify-content:flex-start}
+  .subject-video-card{grid-template-columns:minmax(0,1fr)}
+  .subject-video-action{justify-self:start}
+}
+@supports (view-transition-name:page-content){
+  #hud{view-transition-name:app-header}
+  #view{view-transition-name:page-content}
+  #view>.page-shell,#view>.stack,#view>.lesson-view,#view>h1,#view>section{animation:none}
+  ::view-transition-group(page-content){animation-duration:360ms;animation-timing-function:cubic-bezier(.22,.75,.25,1)}
+  ::view-transition-old(page-content){animation:pageOutForward 300ms cubic-bezier(.4,0,.3,1) both}
+  ::view-transition-new(page-content){animation:pageInForward 360ms cubic-bezier(.22,.75,.25,1) both}
+  html[data-page-direction="back"]::view-transition-old(page-content){animation-name:pageOutBack}
+  html[data-page-direction="back"]::view-transition-new(page-content){animation-name:pageInBack}
+  ::view-transition-old(app-header),::view-transition-new(app-header){animation:none;mix-blend-mode:normal}
+}
+@keyframes pageOutForward{to{opacity:0;transform:translateX(-3%) scale(.99)}}
+@keyframes pageInForward{from{opacity:0;transform:translateX(4%) scale(.99)}to{opacity:1;transform:none}}
+@keyframes pageOutBack{to{opacity:0;transform:translateX(3%) scale(.99)}}
+@keyframes pageInBack{from{opacity:0;transform:translateX(-4%) scale(.99)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}

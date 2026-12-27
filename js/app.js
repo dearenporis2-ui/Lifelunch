@@ -532,7 +532,29 @@ document.addEventListener('keydown', e => {
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 });
-window.addEventListener('hashchange', route);
+let pageTransition = null;
+let lastPage = current();
+window.addEventListener('hashchange', () => {
+  const nextPage = current();
+  if (nextPage === lastPage) { route(); return; }
+  const order = ['dashboard', 'learn', 'lessons', 'practice', 'world', 'leaderboard', 'profile'];
+  const direction = order.indexOf(nextPage) < order.indexOf(lastPage) ? 'back' : 'forward';
+  lastPage = nextPage;
+  document.documentElement.dataset.pageDirection = direction;
+  pageTransition?.skipTransition?.();
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    route();
+    const view = document.querySelector('#view');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && view) {
+      view.getAnimations().forEach(animation => animation.cancel());
+      view.animate([{ transform: `translateX(${direction === 'back' ? '-12px' : '12px'}) scale(.995)`, opacity: .72 },
+        { transform: 'none', opacity: 1 }], { duration: 280, easing: 'cubic-bezier(.22,.75,.25,1)' });
+    }
+    return;
+  }
+  pageTransition = document.startViewTransition(() => { route(); });
+  pageTransition.finished.catch(() => {}).finally(() => { pageTransition = null; });
+});
 
 // daily streak check-in
 function checkIn() {

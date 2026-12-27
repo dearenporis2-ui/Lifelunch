@@ -212,7 +212,8 @@ export function renderWorld(root, ctx = {}) {
       <div class="world-controls" aria-label="World controls"><button type="button" data-world-zoom="in" aria-label="Zoom in">+</button><button type="button" data-world-zoom="out" aria-label="Zoom out">−</button><button type="button" data-world-reset aria-label="Reset view">↻</button></div>
       <button type="button" class="world-ambience-toggle" data-world-ambience aria-label="Turn outdoor ambience on" aria-pressed="false" title="Turn outdoor ambience on">♪</button>
       <button class="world-enter-home" type="button" data-world-enter disabled>Loading home… <span aria-hidden="true">↗</span></button>
-      <div class="world-drag-hint"><span>↔</span><span data-world-hint>Drag to look around · tap home to enter</span></div>
+      <div class="world-drag-hint"><span aria-hidden="true">↔</span><span data-world-hint>Drag to look around · tap home to enter</span><button type="button" data-hide-world-hint aria-label="Hide camera tips">×</button></div>
+      <button type="button" class="world-show-hint" data-show-world-hint aria-label="Show camera tips" hidden>?</button>
     </div>
     <div class="world-bottomline"><div><span class="world-kicker">YOUR STORY STARTS SMALL</span><h2 data-world-caption>Room to dream. Space to grow.</h2><p data-world-description>Upgrade your home as your journey grows. Tap it to take a look inside.</p></div><a class="btn world-return" href="#/dashboard">Back to your launchpad <span aria-hidden="true">→</span></a></div>
     <p class="world-credits">3D models: <a href="https://sketchfab.com/3d-models/medieval-fantasy-tavern-eea5d10fea01404587a1b5703784bb0b" target="_blank" rel="noopener">Medieval Fantasy Tavern</a> by EddyNL and <a href="https://sketchfab.com/3d-models/tiny-isometric-room-6db0b351424141099e30834c6115f40a" target="_blank" rel="noopener">Tiny Isometric Room</a> by 3DECraft, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
@@ -230,6 +231,15 @@ export function renderWorld(root, ctx = {}) {
   let dragging = false, downX = 0, downY = 0, lastX = 0, lastY = 0, roomInteractables = [];
   const roomShadowTexture = makeContactShadowTexture();
   const worldHint = root.querySelector('[data-world-hint]');
+  const hintBox = root.querySelector('.world-drag-hint'), showHint = root.querySelector('[data-show-world-hint]');
+  const setHint = visible => {
+    hintBox.hidden = !visible; showHint.hidden = visible;
+    try { localStorage.setItem('lifelaunch.worldHints', visible ? 'show' : 'hide'); } catch {}
+  };
+  try { if (localStorage.getItem('lifelaunch.worldHints') === 'hide') { hintBox.hidden = true; showHint.hidden = false; } } catch {}
+  root.querySelector('[data-hide-world-hint]').addEventListener('click', () => setHint(false));
+  showHint.addEventListener('click', () => setHint(true));
+
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#d7f4e8'); scene.fog = new THREE.Fog('#d7f4e8', 30, 60);
   const camera = new THREE.OrthographicCamera(-9, 9, 7.4, -7.4, .1, 100);
   const updateCamera = () => {
@@ -546,19 +556,57 @@ export function renderWorld(root, ctx = {}) {
     const target = raycaster.intersectObject(activeAsset, true).map(hit => interactableFor(hit.object)).find(Boolean);
     canvas.style.cursor = target ? 'pointer' : 'grab';
   };
-  const pointerDown = e => { if (transitioning) return; dragging = false; downX = lastX = e.clientX; downY = lastY = e.clientY; canvas.setPointerCapture(e.pointerId); canvas.classList.add('is-dragging'); };
+  const contacts = new Map();
+  let pinchDistance = 0, multiTouch = false;
+  const distance = () => {
+    const [a, b] = [...contacts.values()];
+    return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0;
+  };
+  const pointerDown = e => {
+    if (transitioning || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    contacts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    canvas.setPointerCapture(e.pointerId);
+    if (contacts.size === 1) {
+      dragging = false; multiTouch = false; downX = lastX = e.clientX; downY = lastY = e.clientY;
+    } else {
+      multiTouch = true; dragging = true; pinchDistance = distance();
+    }
+    canvas.classList.add('is-dragging');
+  };
   const pointerMove = e => {
-    if (!canvas.hasPointerCapture(e.pointerId)) return;
+    if (!contacts.has(e.pointerId)) return;
+    contacts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (contacts.size >= 2) {
+      const next = distance();
+      if (pinchDistance > 0 && next > 0) {
+        zoom = THREE.MathUtils.clamp(zoom * next / pinchDistance, MIN_WORLD_ZOOM, MAX_WORLD_ZOOM);
+        updateCamera(); renderer.render(scene, camera);
+      }
+      pinchDistance = next; return;
+    }
     const dx = e.clientX - lastX, dy = e.clientY - lastY;
     if (Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY) > 6) dragging = true;
     if (dragging) {
       theta -= dx * .007;
       if (mode === 'inside') theta = THREE.MathUtils.clamp(theta, Math.PI / 4 - .34, Math.PI / 4 + .34);
-      phi = THREE.MathUtils.clamp(phi - dy * .005, .62, 1.25); updateCamera(); renderer.render(scene, camera);
+      phi = THREE.MathUtils.clamp(phi - dy * .005, .62, 1.25);
+      updateCamera(); renderer.render(scene, camera);
     }
     lastX = e.clientX; lastY = e.clientY;
   };
-  const pointerUp = e => { if (!dragging) onClickCanvas(e); dragging = false; canvas.classList.remove('is-dragging'); };
+  const pointerUp = e => {
+    if (!contacts.has(e.pointerId)) return;
+    const click = e.type === 'pointerup' && !dragging && !multiTouch && contacts.size === 1;
+    contacts.delete(e.pointerId);
+    if (click) onClickCanvas(e);
+    if (contacts.size) {
+      const remaining = contacts.values().next().value;
+      downX = lastX = remaining.x; downY = lastY = remaining.y; dragging = true;
+      pinchDistance = 0;
+    } else {
+      dragging = false; multiTouch = false; pinchDistance = 0; canvas.classList.remove('is-dragging');
+    }
+  };
   const wheel = e => { e.preventDefault(); zoom = THREE.MathUtils.clamp(zoom * (e.deltaY > 0 ? .92 : 1.08), MIN_WORLD_ZOOM, MAX_WORLD_ZOOM); updateCamera(); renderer.render(scene, camera); };
   const controlClick = e => {
     if (transitioning) return;

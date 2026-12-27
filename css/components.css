@@ -1390,3 +1390,33 @@ html[data-theme="dark"] .path-video-paper-action{color:#7CDEB3}
 .install-suggestion img{display:block;margin:0 auto 14px;border-radius:18px;border:1px solid var(--line)}
 .install-suggestion h2{margin:8px 0;font:700 1.65rem/1.15 var(--display)}
 .install-suggestion-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+
+/* Comfortable phone spacing and viewport-contained controls. */
+@media(max-width:720px){
+  #hud{position:sticky;top:0;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right));gap:7px}
+  #hud .brand{min-width:0;flex:0 1 auto;gap:6px}
+  #hud .brand-logo{width:30px;height:30px}
+  #hud .hud-stats{position:static;min-width:0;gap:5px}
+  #hud .music-settings{position:static}
+  #hud .music-panel{position:absolute;top:calc(100% + 8px);left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));width:auto;max-width:420px;margin-inline:auto;max-height:calc(100dvh - 100px - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;padding:18px;gap:13px}
+  .music-track-choice{min-height:48px}
+  .music-volume input{min-width:0;width:min(55%,180px)}
+  main{padding:20px 16px calc(36px + env(safe-area-inset-bottom))}
+  .page-shell,.stack{min-width:0}
+  .hero{padding:22px 19px;gap:18px}
+  .hero h1{font-size:clamp(1.65rem,7vw,2.35rem)}
+  .tiles{gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile{min-width:0;overflow-wrap:anywhere}
+  .mobile-menu-panel{padding:14px 16px calc(20px + env(safe-area-inset-bottom))}
+  .mobile-menu-grid{gap:10px}
+  .mobile-menu-item{min-width:0}
+  .mobile-menu-copy{min-width:0}
+}
+@media(max-width:360px){
+  #hud .brand span{font-size:1rem}
+  #hud .brand-logo{width:26px;height:26px}
+  #hud .hud-stats{gap:3px}
+  #hud .music-summary,#hud .theme-toggle{width:32px;height:32px}
+  .mobile-menu-item>svg:last-child{display:none}
+  main{padding-inline:12px}
+}

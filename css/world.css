@@ -45,3 +45,9 @@ html[data-theme="dark"] .world-intro-card{background:linear-gradient(150deg,#203
 @keyframes starTwinkle{50%{transform:scale(.75);opacity:.6}}
 @keyframes loadSweep{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
 @media(prefers-reduced-motion:reduce){.world-loading *{animation:none!important}.world-load-track i{width:100%}}
+
+.world-drag-hint[hidden],.world-show-hint[hidden]{display:none!important}
+.world-drag-hint button,.world-show-hint{display:grid;place-items:center;flex:none;border:0;border-radius:50%;background:#dceee5;color:#285747;cursor:pointer;font-weight:800}
+.world-drag-hint button{width:25px;height:25px;font-size:1.15rem;line-height:1}
+.world-show-hint{position:absolute;z-index:2;right:16px;bottom:16px;width:36px;height:36px}
+@media(max-width:720px){.world-drag-hint{max-width:calc(100% - 68px);padding:6px 8px;font-size:.66rem;gap:5px}.world-drag-hint button{width:30px;height:30px}}

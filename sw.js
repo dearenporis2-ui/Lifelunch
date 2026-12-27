@@ -4,8 +4,8 @@ const CORE = [
   "./manifest.webmanifest",
   "./assets/logo/LogoIcon.webp",
   "./assets/logo/favicon.webp",
-  "./assets/logo/app-192.png",
-  "./assets/logo/app-512.png",
+  "./assets/logo/app-white-192.png",
+  "./assets/logo/app-white-512.png",
   "./content/index.json",
   "./css/account-reminder.css",
   "./css/account.css",
@@ -43,7 +43,7 @@ const CORE = [
 ];
 
 const BASE = new URL('./', self.location.href).href;
-const CACHE = 'lifelaunch-core-v1-' + BASE;
+const CACHE = 'lifelaunch-core-v3-' + BASE;
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
 });

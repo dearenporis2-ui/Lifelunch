@@ -195,7 +195,18 @@ export function renderWorld(root, ctx = {}) {
   root.innerHTML = `<section class="world-page">
     <div class="world-topline"><a class="world-back" href="#/dashboard" aria-label="Back to Home">← <span>Home</span></a><div class="world-heading"><span class="world-kicker">A LITTLE PLACE TO GROW</span><h1>Your World</h1><p>Your home, ready to grow with you.</p></div><div class="world-progress"><span class="world-progress-icon">✦</span><span><b data-world-mode-title>Your home</b><small data-world-mode-subtitle>Outside view</small></span></div></div>
     <div class="world-stage" aria-label="Interactive 3D home">
-      <div class="world-loading"><span class="world-loader"></span><b data-world-load-title>Preparing your home…</b><small data-world-load-copy>The 3D model loads the first time you visit.</small></div>
+      <div class="world-loading" role="status" aria-live="polite">
+        <div class="world-load-art" aria-hidden="true">
+          <span class="world-load-orbit orbit-one"></span><span class="world-load-orbit orbit-two"></span>
+          <span class="world-load-star star-one">✦</span><span class="world-load-star star-two">✧</span>
+          <svg viewBox="0 0 120 110" class="world-load-house"><path d="M19 49 60 15l41 34v43H19Z" fill="#f9f1d5" stroke="#237664" stroke-width="4" stroke-linejoin="round"/><path d="m9 49 51-42 51 42-8 8-43-35-43 35Z" fill="#168875" stroke="#237664" stroke-width="4" stroke-linejoin="round"/><path d="M48 92V62a12 12 0 0 1 24 0v30" fill="#c39152" stroke="#237664" stroke-width="4"/><rect x="26" y="54" width="15" height="17" rx="3" fill="#8edecb" stroke="#237664" stroke-width="3"/><rect x="79" y="54" width="15" height="17" rx="3" fill="#8edecb" stroke="#237664" stroke-width="3"/></svg>
+          <span class="world-load-ground"></span>
+        </div>
+        <span class="world-load-kicker">LIFELAUNCH WORLD</span>
+        <b data-world-load-title>Preparing your home…</b>
+        <small data-world-load-copy>Getting your little world ready.</small>
+        <span class="world-load-track" aria-hidden="true"><i></i></span>
+      </div>
       <canvas class="world-canvas" aria-label="3D view of your home. Drag to look around, or tap the home to step inside."></canvas>
       <div class="world-scene-label"><span class="world-label-dot"></span><span data-world-model-label>Your home</span><small data-world-model-subtitle>Exterior preview</small></div>
       <div class="world-controls" aria-label="World controls"><button type="button" data-world-zoom="in" aria-label="Zoom in">+</button><button type="button" data-world-zoom="out" aria-label="Zoom out">−</button><button type="button" data-world-reset aria-label="Reset view">↻</button></div>
@@ -256,11 +267,12 @@ export function renderWorld(root, ctx = {}) {
   const loader = createLoader();
   const loadAsset = async (kind) => {
     loadTitle.textContent = kind === 'exterior' ? 'Loading your home…' : 'Opening your room…';
-    loadCopy.textContent = kind === 'exterior' ? 'Your home loads only when you visit World.' : 'The room model downloads only when you step inside.';
+    loadCopy.textContent = kind === 'exterior' ? 'Getting your little world ready.' : 'Preparing the details of your room.';
     loading.hidden = false;
     try {
       const gltf = await loader.loadAsync(MODEL_URLS[kind], event => {
-        if (event.total) loadCopy.textContent = `Loading 3D model · ${Math.round(event.loaded / event.total * 100)}%`;
+        if (event.lengthComputable && event.total && event.loaded >= event.total)
+          loadCopy.textContent = 'Putting the finishing touches on your scene…';
       });
       let chimneyAnchor = null;
       if (kind === 'exterior') {

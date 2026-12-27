@@ -1385,3 +1385,8 @@ html[data-theme="dark"] .path-video-paper-action{color:#7CDEB3}
 .install-help::backdrop{background:rgba(15,35,30,.55)}
 .install-help p{margin:12px 0}
 [data-install-panel][hidden]{display:none}
+
+.install-suggestion{width:min(90vw,420px);padding:26px;text-align:center}
+.install-suggestion img{display:block;margin:0 auto 14px;border-radius:18px;border:1px solid var(--line)}
+.install-suggestion h2{margin:8px 0;font:700 1.65rem/1.15 var(--display)}
+.install-suggestion-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}

@@ -1,4 +1,4 @@
-import './modules/install.js';
+import { suggestInstall } from './modules/install.js';
 import { BADGES, TIERS, CURRENCY, levelOf } from './data/gameData.js';
 import { loadIndex } from './modules/content.js';
 import { audio, MUSIC_TRACKS } from './modules/audio.js';
@@ -11,7 +11,6 @@ import { heartsNow, GOAL_XP } from './modules/hearts.js';
 import { startTutorial } from './modules/tutorial.js';
 import { icon } from './modules/icons.js';
 import { pennySvg, pennyTalk } from './modules/mascot.js';
-import { renderMoneyGarden } from './modules/garden.js';
 import { renderLeaderboard } from './modules/leaderboard.js';
 import { getLanguage, setLanguage, LANGUAGES, t } from './modules/i18n.js';
 
@@ -309,7 +308,6 @@ async function renderDashboard(root) {
         : ['Take it one short lesson at a time. You’ve got this!', 'Ready when you are—let’s make one money idea click.', 'Small steps today, stronger money choices tomorrow.', 'Pick up one useful idea to take into your day.', 'A few minutes of learning can make future-you smile.', 'No rush. We’ll make progress one clear step at a time.', 'Your next win could be just one lesson away.'];
   const pennyTip = pennyLines[Math.floor(Math.random() * pennyLines.length)];
   const lessonPct = idx?.total ? Math.round(doneN / idx.total * 100) : 0;
-  const moneyGarden = renderMoneyGarden(doneN, idx?.total || 30, state);
   root.innerHTML = `<div class="stack dashboard">
   <section class="hero dashboard-hero"><div class="hero-copy"><span class="hero-eyebrow"><i aria-hidden="true">✦</i> ${ctx.t('YOUR MONEY JOURNEY')}</span><h1>${ctx.t('Welcome back,')} ${esc(state.name)} <span class="hero-wave" aria-hidden="true">✦</span></h1><p class="lede">${ctx.t('Every small lesson is a step toward a more confident future.')}</p><a class="btn hero-cta" href="#/learn">${ctx.t('Continue learning')} <span aria-hidden="true">→</span></a></div>
     <div class="hero-progress"><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="52"/>
@@ -321,14 +319,13 @@ async function renderDashboard(root) {
     <div class="tile violet"><span><i class="tile-icon">${icon('chart',19)}</i> ${ctx.t('NET WORTH')}</span><strong>${money(d.netWorth)}</strong><small>${ctx.t('Cash + savings')}</small></div>
     <div class="tile coral streak-card ${celebrateStreak ? 'streak-ignite' : ''}"><span><i class="tile-icon">${icon('flame',19)}</i> ${ctx.t('DAILY STREAK')}</span><strong>${state.streak} ${state.streak === 1 ? (language === 'fr' ? 'jour' : 'day') : (language === 'fr' ? 'jours' : 'days')}</strong><small>${celebrateStreak ? (state.streak > 1 ? 'Streak kept alive today!' : 'Your new streak starts today!') : ctx.t('Keep your rhythm going')}</small></div>
     <div class="tile mint"><span><i class="tile-icon">${icon('cap',19)}</i> ${ctx.t('LESSONS FINISHED')}</span><strong>${all.filter(l => studied(state, l.id)).length}<em> / ${idx ? idx.total : '–'}</em></strong><small>${lessonPct}% ${ctx.t('of your path explored')}</small></div></div>
-  ${moneyGarden}
   <div class="grid dashboard-panels">
   <section class="card daily-goal-card"><div class="panel-heading"><span class="panel-icon goal-icon">${icon('target',21)}</span><h2>${ctx.t('Daily goal')}</h2><span class="reward-pill">+${GOAL_XP} XP</span></div><p>${gl.done ? ctx.t('Goal reached. Nice work!') : ctx.t('A little progress today goes a long way.')}</p><div class="bar goal-bar" role="progressbar" aria-label="${ctx.t('Daily goal')}" aria-valuenow="${Math.min(gl.xp, GOAL_XP)}" aria-valuemin="0" aria-valuemax="${GOAL_XP}"><i style="width:${Math.min(100, gl.xp / GOAL_XP * 100)}%"></i></div><small class="goal-caption">${gl.xp} of ${GOAL_XP} XP ${gl.done ? 'earned today — you did it!' : ctx.t('earned today')}</small><div class="goal-status ${gl.done ? 'complete' : ''}"><span>${icon(gl.done ? 'check' : 'sparkles',16)}</span>${gl.done ? ctx.t('You showed up for yourself today.') : ctx.t('Complete a lesson or practice to reach your goal.')}</div></section>
   <section class="card next-card"><div class="panel-heading"><span class="next-penny" aria-hidden="true">${pennySvg('penny-dashboard')}</span><span class="section-kicker">PENNY’S PICK</span><span class="time-pill">5 min</span></div>${next
     ? `<h2>${next.title}</h2><p>${next.blurb}</p><p class="penny-tip penny-talk">${pennyTalk(pennyTip)}</p><a class="btn primary next-cta" href="#/learn">Continue your path ${icon('arrow',18)}</a>`
     : idx ? `<h2>Ready for your next milestone?</h2><p>All lessons cleared. Close more budget months to keep growing your net worth.</p><a class="btn primary next-cta" href="#/budget">Plan month ${state.month} ${icon('arrow',18)}</a>`
     : '<p>Lessons could not load. Check your connection and refresh.</p>'}</section>
-  <section class="card challenge-card"><div class="panel-heading"><span class="panel-icon challenge-icon">${icon('trophy',20)}</span><h2>Mystery vault</h2><span class="bonus-pill">BONUS XP</span></div><strong class="challenge-title">${dailyDone ? 'Vault opened today!' : 'A little mystery awaits'}</strong><p>${dailyDone ? 'A fresh vault and collectible arrive tomorrow.' : 'Solve three quick money questions to reveal a garden collectible.'}</p>${dailyDone ? `<div class="challenge-done">${icon('check',16)} ${state.gardenItems?.length || 0} keepsakes collected</div>` : `<a class="btn challenge-cta" href="#/daily">Open today’s vault ${icon('arrow',18)}</a>`}</section></div>
+  <section class="card challenge-card"><div class="panel-heading"><span class="panel-icon challenge-icon">${icon('trophy',20)}</span><h2>Mystery vault</h2><span class="bonus-pill">BONUS XP</span></div><strong class="challenge-title">${dailyDone ? 'Vault opened today!' : 'A little mystery awaits'}</strong><p>${dailyDone ? 'A fresh vault arrives tomorrow.' : 'Solve three quick money questions to earn bonus XP and cash.'}</p>${dailyDone ? `<div class="challenge-done">${icon('check',16)} Today’s reward collected</div>` : `<a class="btn challenge-cta" href="#/daily">Open today’s vault ${icon('arrow',18)}</a>`}</section></div>
   <section class="dashboard-badges"><div class="section-title-row"><div><span class="section-kicker">MILESTONES</span><h2>Your badges</h2></div><a href="#/profile" class="text-link">View profile →</a></div>${earned.length
     ? `<div class="badges">${earned.map(b => `<div class="badge"><i>${b.icon}</i><div>${b.name}<small>${b.desc}</small></div></div>`).join('')}</div>`
     : '<p class="empty">No badges yet. Finish a lesson to earn your first.</p>'}</section></div>`;
@@ -445,7 +442,13 @@ function route() {
     if (!languageChosen) setTimeout(() => { if (current() === name) showLanguagePrompt(); }, 350);
     else if (!state.testNoticeSeen) setTimeout(showTestNotice, 650);
     else if (!state.tutorialSeen && name !== 'world') setTimeout(() => { if (current() === name) ctx.tour(); }, 900);
-    if (name === 'dashboard') setTimeout(showAccountReminder, 3800);
+    if (name === 'dashboard') {
+      setTimeout(() => {
+        if (current() === 'dashboard' && languageChosen && state.testNoticeSeen && state.tutorialSeen
+          && !document.querySelector('.preview-overlay, .language-setup-overlay, .celebration-overlay, .tour-overlay, .tutorial-overlay')) suggestInstall(language);
+      }, 1200);
+      setTimeout(showAccountReminder, 3800);
+    }
   }
 }
 
@@ -495,10 +498,7 @@ document.addEventListener('click', e => {
     audio.play('click');
     return;
   }
-  const gardenTheme = e.target.closest('[data-garden-theme]');
-  if (gardenTheme && !gardenTheme.disabled) { update(s => { s.gardenTheme = gardenTheme.dataset.gardenTheme; }); route(); audio.play('reward'); return; }
-  const gardenDecoration = e.target.closest('[data-garden-decoration]');
-  if (gardenDecoration && !gardenDecoration.disabled) { update(s => { s.gardenDecoration = gardenDecoration.dataset.gardenDecoration; }); route(); audio.play('reward'); return; }
+
   if (e.target.closest('#theme-toggle,#theme-toggle-menu')) { darkTheme = !darkTheme; applyTheme(); audio.play('click'); return; }
   if (e.target.closest('#mute')) { audio.setMuted(!audio.muted); renderHud(); return; }
   const tab = e.target.closest('a.tab'); // tapping the tab you are already on resets that page (e.g. leave a quiz)

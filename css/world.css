@@ -25,3 +25,23 @@ html[data-theme="dark"] .world-intro-card{background:linear-gradient(150deg,#203
 @media(prefers-reduced-motion:reduce){.world-ambience-toggle{transition:none}}
 @media(max-width:420px){.world-intro-card{padding:22px;border-radius:23px}.world-intro-card p{font-size:.9rem}.world-intro-continue{margin-top:17px}}
 @media(prefers-reduced-motion:reduce){.world-intro-overlay,.world-intro-card,.world-intro-continue{transition:none!important}}
+
+.world-loading{background:radial-gradient(ellipse at 50% 38%,#f7fff2 0%,#d5f2e5 45%,#b6e4d8 100%);color:#204b3e;gap:8px;overflow:hidden;padding:20px}
+.world-load-art{position:relative;width:150px;height:140px;display:grid;place-items:center;margin-bottom:9px;isolation:isolate}
+.world-load-house{width:96px;height:88px;z-index:2;filter:drop-shadow(0 8px 7px #28765e35);animation:houseFloat 2.6s ease-in-out infinite}
+.world-load-ground{position:absolute;bottom:12px;width:94px;height:17px;border-radius:50%;background:#278b6a38;filter:blur(4px);animation:groundPulse 2.6s ease-in-out infinite}
+.world-load-orbit{position:absolute;inset:8px;border:1px solid #60af9560;border-radius:50%;animation:orbitGlow 3s ease-in-out infinite}
+.world-load-orbit.orbit-two{inset:-4px;border-style:dashed;opacity:.45;animation:worldSpin 24s linear infinite}
+.world-load-star{position:absolute;color:#d49b26;font-size:22px;z-index:3;animation:starTwinkle 2s ease-in-out infinite}
+.world-load-star.star-one{top:13px;right:10px}.world-load-star.star-two{left:5px;top:57px;font-size:17px;animation-delay:-1s}
+.world-load-kicker{font-size:.66rem;font-weight:800;letter-spacing:.18em;color:#287b64}
+.world-loading b{font-size:clamp(1.2rem,3vw,1.7rem);line-height:1.2}
+.world-loading small{color:#426b5c;font-size:.9rem}
+.world-load-track{width:min(190px,65%);height:5px;background:#76b99e55;border-radius:20px;overflow:hidden;margin-top:10px}
+.world-load-track i{display:block;width:40%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#148770,#e0af44);animation:loadSweep 1.5s ease-in-out infinite}
+@keyframes houseFloat{50%{transform:translateY(-7px)}}
+@keyframes groundPulse{50%{transform:scale(.85);opacity:.65}}
+@keyframes orbitGlow{50%{transform:scale(1.05);opacity:.65}}
+@keyframes starTwinkle{50%{transform:scale(.75);opacity:.6}}
+@keyframes loadSweep{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+@media(prefers-reduced-motion:reduce){.world-loading *{animation:none!important}.world-load-track i{width:100%}}

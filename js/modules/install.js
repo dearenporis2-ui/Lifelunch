@@ -18,6 +18,33 @@ export function installPanel(language) {
   </section>`;
 }
 
+const SUGGESTION_KEY = 'lifelaunch.installSuggestionSeen';
+export function suggestInstall(language) {
+  if (standalone() || document.querySelector('dialog[open], .language-setup-overlay, .preview-overlay, .tutorial-overlay, .celebration-overlay')) return;
+  try { if (localStorage.getItem(SUGGESTION_KEY)) return; } catch { return; }
+  const fr = language === 'fr';
+  const dialog = document.createElement('dialog');
+  dialog.className = 'install-help install-suggestion';
+  dialog.setAttribute('aria-labelledby', 'install-suggestion-title');
+  dialog.innerHTML = `<img src="assets/logo/app-white-192.png" alt="" width="68" height="68">
+    <span class="section-kicker">LIFELAUNCH</span>
+    <h2 id="install-suggestion-title">${fr ? 'Gardez LifeLaunch à portée de main' : 'Keep LifeLaunch close'}</h2>
+    <p>${fr ? 'Installez l’application sur votre appareil pour la retrouver facilement.' : 'Install the app on your device for quick access to your lessons and progress.'}</p>
+    <div class="install-suggestion-actions">
+      <button type="button" class="btn primary" data-install-app data-language="${fr ? 'fr' : 'en'}">${fr ? 'Installer l’application' : 'Install app'}</button>
+      <button type="button" class="btn ghost" data-install-later>${fr ? 'Pas maintenant' : 'Not now'}</button>
+    </div>`;
+  document.body.append(dialog);
+  const close = () => dialog.close();
+  dialog.querySelector('[data-install-later]').addEventListener('click', close);
+  dialog.querySelector('[data-install-app]').addEventListener('click', close);
+  dialog.addEventListener('close', () => {
+    try { localStorage.setItem(SUGGESTION_KEY, '1'); } catch { /* storage unavailable */ }
+    dialog.remove();
+  }, { once: true });
+  dialog.showModal();
+}
+
 document.addEventListener('click', async event => {
   const button = event.target.closest('[data-install-app]');
   if (!button) return;

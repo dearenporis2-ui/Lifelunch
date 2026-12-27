@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "LifeLaunch",
+  "short_name": "LifeLaunch",
+  "description": "Practical financial skills through lessons and interactive activities.",
+  "start_url": "./index.html#/dashboard",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F8F3",
+  "theme_color": "#087A68",
+  "icons": [
+    { "src": "assets/logo/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/logo/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

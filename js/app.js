@@ -1,3 +1,4 @@
+import './modules/install.js';
 import { BADGES, TIERS, CURRENCY, levelOf } from './data/gameData.js';
 import { loadIndex } from './modules/content.js';
 import { audio, MUSIC_TRACKS } from './modules/audio.js';
@@ -243,7 +244,7 @@ function renderHud() {
   const navIcons = { dashboard: 'home', learn: 'route', practice: 'game', lessons: 'book', world: 'sparkles', profile: 'user', leaderboard: 'trophy' };
   const menuItems = Object.entries(ROUTES).filter(([, r]) => !r.hidden);
   const mobileLink = (key, label, glyph, detail, tone) => `<a class="mobile-menu-item ${tone} ${key === cur ? 'is-current' : ''}" href="#/${key}" ${key === cur ? 'aria-current="page"' : ''}><span class="mobile-menu-icon">${icon(glyph,22)}</span><span class="mobile-menu-copy"><strong>${label}</strong><small>${detail}</small></span>${icon('arrow',17)}</a>`;
-  $('#hud').innerHTML = `<a class="brand" href="#/dashboard"><span class="brand-mark">${icon('sparkles',19)}</span><span>LifeLaunch</span></a>
+  $('#hud').innerHTML = `<a class="brand" href="#/dashboard"><img class="brand-logo" src="assets/logo/LogoIcon.webp" alt="" width="36" height="36"><span>LifeLaunch</span></a>
   <nav class="tabs" aria-label="${ctx.t('Main')}">${menuItems.map(([k, r]) => `<a class="tab" href="#/${k}" ${k === cur ? 'aria-current="page"' : ''}>${icon(navIcons[k],18)}<span>${ctx.t(r.label)}</span></a>`).join('')}</nav>
   <button class="nav-toggle" id="nav-toggle" type="button" aria-label="${ctx.t('Open navigation menu')}" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
   <div class="hud-stats"><span class="chip hearts" title="Hearts">♥ ${heartsNow(state)}</span><span class="chip cash">${money(state.cash)}</span><span class="chip xp hud-xp"><b>Lv ${d.level}</b>${state.xp} XP</span>

@@ -1,3 +1,4 @@
+import { installPanel } from './install.js';
 import { BADGES } from '../data/gameData.js';
 import { icon } from './icons.js';
 import { AVATAR_PARTS, DEFAULT_AVATAR, avatarSvg, normalizeAvatar } from './avatar.js';
@@ -58,6 +59,7 @@ export function renderProfile(root, ctx) {
   root.innerHTML = `<div class="page-shell"><header class="page-intro"><span class="page-mark profile-mark">${icon('user',26)}</span><div><span class="section-kicker">${ctx.t('YOUR PROGRESS, YOURS')}</span><h1>${ctx.t('Your profile')}</h1><p class="lede">${ctx.t('Customize your name, celebrate your milestones, and share your progress.')}</p></div></header>
   <div class="profile-layout"><div class="stack profile-settings"><section class="avatar-studio" id="avatar-studio" aria-label="${ctx.t('Avatar customization')}">${avatarStudioHtml(state.avatar, 'outfit', savedLabel(), ctx.t)}</section><label class="field">${ctx.t('Display name')}<input id="nm" maxlength="24" value="${ctx.esc(state.name)}"></label>
   <section class="language-settings" aria-labelledby="language-title"><div><span class="section-kicker">${ctx.t('PREFERENCES')}</span><h2 id="language-title">${ctx.t('Language')}</h2><p>${ctx.t('Choose the language used in LifeLaunch.')} ${ctx.t('Your language choice is saved on this device.')}</p></div><div class="language-setting-options" role="group" aria-label="${ctx.t('Language')}">${LANGUAGES.map(item => `<button type="button" class="language-setting-option" data-profile-language="${item.id}" aria-pressed="${ctx.language === item.id}"><span aria-hidden="true">${item.flag}</span>${item.native}${ctx.language === item.id ? icon('check',16) : ''}</button>`).join('')}</div></section>
+  ${installPanel(ctx.language)}
   <section class="account-panel" aria-labelledby="account-title"><div class="account-panel-heading"><span class="section-kicker">${ctx.t('YOUR ACCOUNT')}</span><h2 id="account-title">${ctx.t('Save across devices')}</h2><p>${ctx.t('Keep your learning progress when you change devices.')}</p></div>
     <p class="account-status" data-account-status role="status">${ctx.esc(ctx.cloud.state.status)}</p>
     <div class="account-form-wrap"><button class="btn google-auth" type="button" data-google-sign-in><span aria-hidden="true">G</span> ${ctx.t('Continue with Google')}</button><div class="account-divider"><span>${ctx.t('or use email')}</span></div>
